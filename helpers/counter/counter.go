@@ -86,6 +86,10 @@ func (c *Counter) Set(value int64) {
 // On success the error is nil. On timeout the error is ErrTimeout.
 func (c *Counter) WaitAbove(target int64, timeout time.Duration) <-chan error {
 	result := make(chan error, 1)
+	if c.Value() >= target {
+		result <- nil
+		return result
+	}
 	go func() {
 		ticker := time.NewTicker(defaultPollInterval)
 		defer ticker.Stop()
@@ -112,6 +116,10 @@ func (c *Counter) WaitAbove(target int64, timeout time.Duration) <-chan error {
 // On success the error is nil. On timeout the error is ErrTimeout.
 func (c *Counter) WaitBelow(target int64, timeout time.Duration) <-chan error {
 	result := make(chan error, 1)
+	if c.Value() <= target {
+		result <- nil
+		return result
+	}
 	go func() {
 		ticker := time.NewTicker(defaultPollInterval)
 		defer ticker.Stop()
