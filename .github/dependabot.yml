@@ -43,3 +43,10 @@ updates:
       commitlint:
         patterns:
           - '*'
+  - package-ecosystem: npm
+    directory: /tools/release-validation
+    schedule:
+      interval: daily
+    commit-message:
+      prefix: ci
+      include: scope
