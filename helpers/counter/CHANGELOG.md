@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/madflojo/testlazy/compare/helpers/counter/v0.2.0...helpers/counter/v0.2.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **counter:** honor pre-satisfied waits - Bug Hunter ([#23](https://github.com/madflojo/testlazy/issues/23)) ([579f088](https://github.com/madflojo/testlazy/commit/579f0883f23a4d6b8f60be09599fb60a386fd285))
+
 ## [0.2.0](https://github.com/madflojo/testlazy/compare/helpers/counter/v0.1.0...helpers/counter/v0.2.0) (2025-08-30)
 
 
