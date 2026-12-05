@@ -6,6 +6,6 @@
     "test": "node --test release.test.mjs"
   },
   "devDependencies": {
-    "release-please": "17.6.0"
+    "release-please": "17.11.2"
   }
 }
