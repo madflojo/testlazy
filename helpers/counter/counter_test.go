@@ -102,3 +102,46 @@ func TestWaitBelowTimeout(t *testing.T) {
 		t.Fatal("WaitBelow should have timed out but didn't")
 	}
 }
+
+// An already-satisfied condition must win even when the timeout is shorter than a poll.
+func TestWaitSatisfiedBeforeFirstPoll(t *testing.T) {
+	for _, timeout := range []time.Duration{0, time.Millisecond} {
+		for _, tc := range []struct {
+			name  string
+			value int64
+			wait  func(*Counter, int64, time.Duration) <-chan error
+		}{
+			{"above-equal", 5, (*Counter).WaitAbove},
+			{"above-beyond", 6, (*Counter).WaitAbove},
+			{"below-equal", 5, (*Counter).WaitBelow},
+			{"below-beyond", 4, (*Counter).WaitBelow},
+		} {
+			t.Run(tc.name+"/"+timeout.String(), func(t *testing.T) {
+				c := New()
+				c.Set(tc.value)
+				if err := <-tc.wait(c, 5, timeout); err != nil {
+					t.Fatalf("already-satisfied wait: %v", err)
+				}
+			})
+		}
+	}
+}
+
+func TestWaitUnsatisfiedWithZeroTimeout(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		value int64
+		wait  func(*Counter, int64, time.Duration) <-chan error
+	}{
+		{"above", 4, (*Counter).WaitAbove},
+		{"below", 6, (*Counter).WaitBelow},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c := New()
+			c.Set(tc.value)
+			if err := <-tc.wait(c, 5, 0); !errors.Is(err, ErrTimeout) {
+				t.Fatalf("unmet wait error = %v, want ErrTimeout", err)
+			}
+		})
+	}
+}
