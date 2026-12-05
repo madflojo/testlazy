@@ -1,0 +1,11 @@
+{
+  "name": "testlazy-release-validation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test release.test.mjs"
+  },
+  "devDependencies": {
+    "release-please": "17.6.0"
+  }
+}

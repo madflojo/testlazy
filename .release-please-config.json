@@ -7,6 +7,18 @@
     ".": {
       "release-type": "go",
       "package-name": "",
+      "exclude-paths": ["things/testurl", "helpers/counter", "fakes/fakectx", ".github", "tools/release-validation"],
+      "changelog-sections": [
+        {"type":"feat","section":"Features","hidden":false},
+        {"type":"fix","section":"Bug Fixes","hidden":false},
+        {"type":"perf","section":"Performance Improvements","hidden":false},
+        {"type":"docs","section":"Documentation","hidden":false},
+        {"type":"build","section":"Build System","hidden":false},
+        {"type":"refactor","section":"Code Refactoring","hidden":false},
+        {"type":"test","section":"Tests","hidden":false},
+        {"type":"ci","section":"Continuous Integration","hidden":true},
+        {"type":"chore","section":"Miscellaneous Chores","hidden":false}
+      ],
       "bump-minor-pre-major": true,
       "include-v-in-tag": true,
       "extra-files": ["go.mod"],
@@ -18,7 +30,7 @@
       "bump-minor-pre-major": true,
       "include-component-in-tag": true,
       "include-v-in-tag": true,
-      "extra-files": ["things/testurl/go.mod", "things/testurl/url.go"],
+      "extra-files": ["go.mod", "url.go"],
       "changelog-path": "CHANGELOG.md"
     },
     "helpers/counter": {
@@ -27,7 +39,7 @@
       "bump-minor-pre-major": true,
       "include-component-in-tag": true,
       "include-v-in-tag": true,
-      "extra-files": ["helpers/counter/go.mod"],
+      "extra-files": ["go.mod"],
       "changelog-path": "CHANGELOG.md"
     },
     "fakes/fakectx": {
@@ -36,7 +48,7 @@
       "bump-minor-pre-major": true,
       "include-component-in-tag": true,
       "include-v-in-tag": true,
-      "extra-files": ["fakes/fakectx/go.mod"],
+      "extra-files": ["go.mod"],
       "changelog-path": "CHANGELOG.md"
     }
   },
