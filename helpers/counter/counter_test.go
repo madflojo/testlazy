@@ -19,8 +19,17 @@ func TestCounter(t *testing.T) {
 	})
 
 	t.Run("WaitAbove", func(t *testing.T) {
+		done := make(chan struct{})
+		t.Cleanup(func() {
+			select {
+			case <-done:
+			case <-time.After(2 * time.Second):
+				t.Error("counter worker did not finish")
+			}
+		})
 		// Start a goroutine to increment the counter
 		go func() {
+			defer close(done)
 			for i := 0; i < 10; i++ {
 				c.Increment()
 				time.Sleep(10 * time.Millisecond)
@@ -34,8 +43,17 @@ func TestCounter(t *testing.T) {
 	})
 
 	t.Run("WaitBelow", func(t *testing.T) {
+		done := make(chan struct{})
+		t.Cleanup(func() {
+			select {
+			case <-done:
+			case <-time.After(2 * time.Second):
+				t.Error("counter worker did not finish")
+			}
+		})
 		// Start a goroutine to decrement the counter
 		go func() {
+			defer close(done)
 			for i := 0; i < 10; i++ {
 				c.Decrement()
 				time.Sleep(10 * time.Millisecond)
