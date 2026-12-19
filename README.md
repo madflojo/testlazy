@@ -7,7 +7,6 @@
 ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/madflojo/testlazy)
 [![codecov](https://codecov.io/gh/madflojo/testlazy/branch/main/graph/badge.svg?token=0TTTEWHLVN)](https://codecov.io/gh/madflojo/testlazy)
 [![Go Reference](https://pkg.go.dev/badge/github.com/madflojo/testlazy.svg)](https://pkg.go.dev/github.com/madflojo/testlazy)
-[![Go Report Card](https://goreportcard.com/badge/github.com/madflojo/testlazy)](https://goreportcard.com/report/github.com/madflojo/testlazy)
 
 ---
 
