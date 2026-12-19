@@ -60,9 +60,9 @@ func TimesOutAfter(timeout time.Duration) context.Context {
 	return ctx
 }
 
-// CancelledWithCallback returns a canceled context alongside a cancel function
-// that executes the provided callback when invoked. This allows tests to ensure
-// downstream code triggers cancellation.
+// CancelledWithCallback returns an active context alongside a cancel function
+// that cancels the context and executes the provided callback once. This allows
+// tests to ensure downstream code triggers cancellation.
 func CancelledWithCallback(cb func()) (context.Context, context.CancelFunc) {
 	ctx, cancel := context.WithCancel(context.Background())
 
