@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.1](https://github.com/madflojo/testlazy/compare/v0.5.0...v0.5.1) (2026-12-25)
+
+
+### Documentation
+
+* retire the Go Report Card badge ([#35](https://github.com/madflojo/testlazy/issues/35)) ([cd5c861](https://github.com/madflojo/testlazy/commit/cd5c861be51740167383f178f90fe196c8c1e052))
+
 ## [0.5.0](https://github.com/madflojo/testlazy/compare/v0.4.0...v0.5.0) (2025-11-24)
 
 
